@@ -1,0 +1,84 @@
+prefix: "&6&lSMP &8» &7"
+
+scoreboard:
+  title: "&6&l⚔ AESIR SMP ⚔"
+  # Yer tutucular: %player% %money% %kills% %deaths% %playtime% %ping% %online% %max% %world% %x% %y% %z%
+  lines:
+    - "&8&m                    "
+    - "&e&l%player%"
+    - " "
+    - "&6⛃ Para: &f%money%"
+    - "&c⚔ Öldürme: &f%kills%"
+    - "&4☠ Ölüm: &f%deaths%"
+    - "&b⌚ Süre: &f%playtime%"
+    - "  "
+    - "&a● Online: &f%online%&7/&f%max%"
+    - "&d✦ Ping: &f%ping%ms"
+    - "&7XYZ: &f%x% %y% %z%"
+    - "&8&m                    &r"
+    - "&eoyna.sunucun.com"
+
+economy:
+  start-balance: 500
+  kill-reward: 100
+
+teleport:
+  delay: 3          # saniye, hareket edersen iptal olur
+  tpa-expire: 60
+
+homes:
+  max: 3
+
+# /dunyaekle ile oluşturulan lobi dünyası
+lobby:
+  world-name: lobby
+  spawn: {x: 0.5, y: -7, z: 0.5, yaw: 0, pitch: 0}   # /setlobbyspawn ile de ayarlanabilir
+  border: {center-x: 8.5, center-z: 8.5, size: 200}  # yapı x/z -81..98 arasında
+
+# Survival dünyaları (RTP menüsü buraya ışınlar)
+worlds:
+  overworld: world
+  nether: world_nether
+  end: world_the_end
+
+rtp:
+  cooldown: 30            # sn, sadece /rtp menüsü için (NPC'de yok)
+  lobby-npc-radius: 3000  # lobi NPC'si: survival'da ±3000
+  overworld-radius: 3000
+  nether-radius: 1000
+  end-radius: 80
+
+npc:
+  entity-type: VILLAGER   # MANNEQUIN (1.21.9+) da yazabilirsin
+  lobby-name: "&a&lSURVIVAL &7(Sağ Tık)"
+  rtp-name: "&b&lRTP &7(Sağ Tık)"
+
+menu:
+  title: "&6&lRTP &8» &7Nereye gidelim?"
+
+messages:
+  join: "&8[&a+&8] &7%player%"
+  quit: "&8[&c-&8] &7%player%"
+
+# ---------------- RANK LİMİTLERİ (LuckPerms) ----------------
+# LuckPerms grubu Bukkit'te "group.<grup>" yetkisi olarak görünür; ek bir bağımlılık gerekmez.
+# 'order' yüksekten düşüğe sıralı: oyuncunun sahip olduğu İLK grup geçerli olur (default herkese).
+# Grup adlarında '+' olmaz, o yüzden mvip+ için "mvipplus" grubunu aç:  /lp creategroup mvipplus
+# Limit -1 = sınırsız. aesirsmp.unlimited yetkisi (op) = kurucu gibi her şey full.
+ranks:
+  order: [kurucu, mvipplus, mvip, vipplus, vip, default]
+  default:  {group: default,  depo-slots: 5,  ah-limit: 3,  order-limit: 3}
+  vip:      {group: vip,      depo-slots: 15, ah-limit: 6,  order-limit: 6}
+  vipplus:  {group: vipplus,  depo-slots: 25, ah-limit: 10, order-limit: 10}
+  mvip:     {group: mvip,     depo-slots: 40, ah-limit: 15, order-limit: 15}
+  mvipplus: {group: mvipplus, depo-slots: 50, ah-limit: 25, order-limit: 25}
+  kurucu:   {group: kurucu,   depo-slots: 54, ah-limit: -1, order-limit: -1}
+
+# ---------------- KRİSTAL KAZMA ----------------
+pickaxe:
+  name: "&d&lNethirite"
+  size: 9        # 9x9 alan (shift'e basarak kırarsan tek blok)
+  lore:
+    - "&7Kristal Kazma"
+    - "&89x9 alan kırar"
+    - "&8Kırılmaz"

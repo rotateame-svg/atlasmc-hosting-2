@@ -1,0 +1,34 @@
+name: AesirSMP
+version: ${project.version}
+main: dev.smp.AesirSMP
+api-version: '1.21'
+description: SMP scoreboard, ekonomi, home, tpa, lobi, npc, rtp menusu
+commands:
+  spawn: {description: Lobiye / spawn'a ışınlan, aliases: [lobby, hub]}
+  setspawn: {description: Yedek spawn noktasını ayarla, permission: aesirsmp.admin}
+  sethome: {description: Home ayarla}
+  home: {description: Home'a ışınlan}
+  delhome: {description: Home sil}
+  homes: {description: Home listesi}
+  tpa: {description: Işınlanma isteği gönder}
+  tpaccept: {description: İsteği kabul et}
+  tpdeny: {description: İsteği reddet}
+  rtp: {description: RTP menüsünü aç}
+  bal: {description: Bakiyeni gör, aliases: [balance, para]}
+  pay: {description: Para gönder}
+  ecoadmin: {description: Para ver/al, permission: aesirsmp.admin}
+  smpreload: {description: Config yenile, permission: aesirsmp.admin}
+  dunyaekle: {description: Lobi dünyasını oluşturur ve yükler, permission: aesirsmp.admin}
+  setlobbyspawn: {description: Lobi spawn noktasını ayarla, permission: aesirsmp.admin}
+  lobbynpc: {description: Survival NPC'si oluştur, permission: aesirsmp.admin}
+  rtpnc: {description: RTP NPC'si oluştur, permission: aesirsmp.admin}
+  npcsil: {description: En yakındaki NPC'yi sil, permission: aesirsmp.admin}
+  depo: {description: Kişisel depo, aliases: [vault, storage]}
+  ah: {description: Pazar (açık artırma), aliases: [pazar, auctionhouse]}
+  order: {description: Alım emirleri, aliases: [orders, emir]}
+  kazma: {description: Kristal Kazma ver, permission: aesirsmp.admin}
+permissions:
+  aesirsmp.unlimited: {default: op}
+  aesirsmp.admin: {default: op}
+  aesirsmp.bypass: {default: op}
+  aesirsmp.homes.unlimited: {default: op}
