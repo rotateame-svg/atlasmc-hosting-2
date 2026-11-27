@@ -1,9 +1,8 @@
 
-name: Build AesirSMP
+name: Build Plugin
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -14,30 +13,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Java 21
+      - name: Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
-      - name: Build plugin
-        run: mvn --batch-mode clean package
+      - name: Build JAR
+        id: build
+        run: mvn -U clean package
 
-      - name: Show generated files
+      - name: Find JAR
+        if: always()
         run: |
-          echo "Target klasoru:"
-          ls -lah target/
-          echo "JAR dosyalari:"
-          find target -maxdepth 1 -type f -name "*.jar"
+          echo "Dosyalar:"
+          find . -type f -name "*.jar"
 
-      - name: Upload JAR
+      - name: Upload build output
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: AesirSMP-Plugin
-          path: target/*.jar
-          if-no-files-found: error
-          retention-days: 30
+          name: Build-Files
+          path: |
+            target/
+          if-no-files-found: warn
+          retention-days: 7
